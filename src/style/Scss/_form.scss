@@ -1,0 +1,75 @@
+@import "./settings";
+.formContain {
+  margin: 0 20px;
+  #Title {
+    @include CenterChild();
+    flex-direction: column;
+    gap: 70px;
+    li {
+      width: 100%;
+      form {
+        width: 100%;
+        @include CenterChild();
+        flex-direction: column;
+        gap: 20px;
+
+        #nameInp {
+          grid-area: "name";
+        }
+
+        #Textarea {
+          height: 200px;
+          grid-area: "mess";
+          user-select: none;
+        }
+
+        #nameInp,
+        #Textarea {
+          width: 100%;
+          max-width: 600px;
+        }
+
+        #nameInp,
+        #Textarea,
+        #submit {
+          cursor: pointer;
+          padding: 7px;
+          color: $color3;
+          border: 2px solid $color1;
+        }
+
+        #submit {
+          width: 30%;
+          max-width: 150px;
+          @include Btns();
+        }
+
+        #Error {
+          font-weight: 500;
+          color: $color7;
+        }
+
+        #Good {
+          font-weight: 500;
+          color: $color8;
+          opacity: 0;
+          transition: opacity 2s;
+          animation: disapear 2s ease;
+        }
+
+        @keyframes disapear {
+          0% {
+            opacity: 1;
+          }
+
+          50% {
+            opacity: 1;
+          }
+          100% {
+            opacity: 0;
+          }
+        }
+      }
+    }
+  }
+}

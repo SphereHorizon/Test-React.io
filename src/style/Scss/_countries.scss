@@ -1,0 +1,16 @@
+@import "./settings";
+.Countries {
+  height: auto;
+  width: auto;
+  padding: 20px;
+  @include CenterChild();
+  flex-direction: column;
+  gap: 50px;
+
+  #map {
+    display: flex;
+    flex-wrap: wrap; // make the flags go to the next lines
+    justify-content: space-between;
+    gap: 20px;
+  }
+}

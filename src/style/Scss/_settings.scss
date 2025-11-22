@@ -1,0 +1,64 @@
+$color1: rgb(100, 187, 241);
+$color2: cyan;
+$color3: rgba(13, 31, 47, 0.9);
+$color4: white;
+$color5: black;
+$color6: rgba(128, 128, 128, 0.332);
+$color7: red;
+$color8: green;
+
+@font-face {
+  font-family: "Josefin Sans";
+  src: url(../font/JosefinSans-VariableFont_wght.ttf);
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  list-style: none;
+  font-family: "Josefin Sans";
+  color: $color4;
+}
+
+body {
+  min-height: 100vh;
+  min-width: 100vw;
+  background: url(../img/Body-Back.jpg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@mixin CenterChild {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+@mixin Grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+}
+@mixin Aligned {
+  display: flex;
+  align-items: center;
+}
+
+@mixin Btns() {
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.1s, background 0.3s, color 0.3s;
+  @include CenterChild();
+  background-color: $color1;
+  &:hover {
+    background-color: $color3;
+    color: $color1;
+  }
+  &:active {
+    transform: scale(0.9);
+  }
+}

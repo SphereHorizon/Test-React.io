@@ -1,0 +1,28 @@
+{
+  "articles": [
+    {
+      "id": 842,
+      "authors": "Imrane",
+      "comment": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Suscipit accusantium hic beatae tempora, illo adipisci! Atque ut suscipit aliquid, ipsa quis voluptas soluta illo dignissimos tempora rerum dicta quam voluptates!",
+      "date": 1673849094838
+    },
+    {
+      "id": 2,
+      "authors": "Ismail",
+      "comment": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Suscipit accusantium hic beatae tempora, illo adipisci! Atque ut suscipit aliquid, ipsa quis voluptas soluta illo dignissimos tempora rerum dicta quam voluptates!",
+      "date": 1673849094838
+    },
+    {
+      "id": 3,
+      "authors": "Salma",
+      "comment": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Suscipit accusantium hic beatae tempora, illo adipisci! Atque ut suscipit aliquid, ipsa quis voluptas soluta illo dignissimos tempora rerum dicta quam voluptates!",
+      "date": 1673849094838
+    },
+    {
+      "id": 4,
+      "authors": "Yanis",
+      "comment": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Suscipit accusantium hic beatae tempora, illo",
+      "date": 1673849094838
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+# 🌟 React Cheatsheet / HELP
+
+## 1. Conditions in JSX
+
+### (a) Using Logical AND (&&)
+- Renders something only if the condition is truthy.
+```jsx
+
+{isLoggedIn && <p>Welcome back!</p>}
+
+
+
+### (b) Using Ternary Operator ( ? : )
+- Allows you to render one thing if true, another if false.
+
+```jsx
+
+{isLoggedIn ? <p>Welcome back!</p> : <p>Please log in.</p>}
+
+
+### (c) Condtional styling 
+- Change CSS dynamically using ternary.
+``` jsx
+
+<textarea
+  style={{
+    border: error ? "1px solid red" : "1px solid cyan"
+  }}
+></textarea>
+
+
+
+### (d) Example in Form.js
+``` jsx
+
+<textarea
+  onChangeCapture={(e) => setContent(e.target.value)}
+></textarea>
+{Error && (
+  <p id="Error">Your comment should contain at least 148 characters!</p>
+)}
+
+
+## 2. Condition New type :
+
+### (a) Using Logical AND (&&) Operator
+    This is a concise way to render JSX only if the condition is true.
+    
+    EXAMPLE:
+    *{isLoggedIn && <p>Welcome back!</p>}
+    If isLoggedIn is true, the <p> element will render.
+    If isLoggedIn is false, nothing will render.
+
+
+### (b) Using TERNARY OPERATOR
+    This allows you to render one element if the condition is true and another if it's false.
+
+    EXAMPLE:
+    *{isLoggedIn ? <p>Welcome back!</p> : <p>Please log in.</p>}
+    If isLoggedIn is true, "Welcome back!" will render.
+    If isLoggedIn is false, "Please log in." will render.
+
+
+
+
+
+## 3. Axios + useEffect : 
+### (a) When to use useEffect
+
+For things that should happen automatically when component loads.
+
+useEffect(() => {
+  axios.get("http://localhost:3002/articles")
+    .then(res => setBlogData(res.data));
+}, []); // empty array → run once
+
+
+
+### (b) When to use axios directly
+
+For user actions (button click, form submit, delete…).
+
+const handleSubmit = (e) => {
+  e.preventDefault();
+
+  if (Content.length < 148) {
+    setError(true);
+    setGood(false);
+    return;
+  }
+
+  axios.post("http://localhost:3002/articles", {
+    authors: Name,
+    comment: Content,
+    date: new Date().toLocaleDateString(),
+  })
+  .then(() => getData()); // refresh after post
+};
+
+
+👉 Rule of thumb:
+
+Automatic fetch → useEffect
+
+User action → axios inside function
+
+
+
+### 4. React Events Cheatsheet
+
+React events wrap browser events into SyntheticEvent for cross-browser support.
+They are written in camelCase (not lowercase like HTML).
+
+onClick           // fired when clicked
+onDoubleClick     // fired when double-clicked
+onChange          // input/textarea value changes
+onChangeCapture   // same as onChange but fired on capture phase
+onInput           // triggered every time user types (like onChange but more frequent)
+onSubmit          // when a form is submitted
+onFocus           // when an input gains focus
+onBlur            // when an input loses focus
+onKeyDown         // when key is pressed down
+onKeyUp           // when key is released
+onKeyPress        // when key is pressed (deprecated, use onKeyDown)
+onMouseEnter      // when mouse enters element
+onMouseLeave      // when mouse leaves element
+onMouseMove       // when mouse moves inside element
+onScroll          // when element is scrolled
+onLoad            // when an element (like img) has loaded
+onError           // when an error happens (image fails to load, etc.)
+
+Example: 
+
+<button onClick={() => console.log("clicked!")}>Click</button>
+<input onChange={(e) => setValue(e.target.value)} />
+
+
+
+
+### 5. Truthy / Falsy in JavaScript
+
+### (a) : Falsy values (behave like false in conditions):
+false / 0 / "" (empty string) / null : undefined / NaN
+
+
+### (b) : Everything else is truthy ( Counts as true ):
+
+"hello" / 123 / [] (yes, even empty array is truthy) / {} (yes, even empty object is truthy)

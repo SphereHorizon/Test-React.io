@@ -1,0 +1,49 @@
+@import "./settings";
+.Countries {
+  .Sort {
+    @include Grid();
+    width: 100%;
+    padding: 10px;
+    border-radius: 30px;
+    justify-content: space-between;
+    background: $color5;
+    gap: 10px;
+    li {
+      @include CenterChild();
+      gap: 5%;
+    }
+
+    @media screen and (max-width: 1176px) {
+      @include CenterChild();
+      flex-direction: column;
+    }
+
+    #RangeContinent {
+      width: 100%;
+      @include CenterChild();
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    #btns {
+      width: 100%;
+      @include CenterChild();
+      justify-content: space-around;
+      input[type="button"] {
+        cursor: pointer;
+        color: $color5;
+        padding: 5px;
+        transition: color 0.4s ease, background 0.4s ease, transform 0.1s ease;
+        border: none;
+        border-radius: 5px;
+        &:hover {
+          color: $color4;
+          background: $color1;
+        }
+        &:active {
+          transform: scale(0.9);
+        }
+      }
+    }
+  }
+}

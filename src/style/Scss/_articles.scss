@@ -1,0 +1,50 @@
+@import "./settings";
+
+.formResult {
+  .Articles {
+    width: 100%;
+    background: $color4;
+    color: $color5;
+    @include CenterChild();
+    flex-direction: column;
+    gap: 20px;
+    margin: 30px auto;
+    padding: 10px;
+    word-wrap: break-word; // legacy support
+    overflow-wrap: break-word; // modern CSS
+    white-space: normal; // allow wrapping
+
+    p,
+    h3 {
+      color: black;
+    }
+
+    #NameDate {
+      width: 100%;
+      @include Aligned();
+      justify-content: space-between;
+    }
+
+    #DeleteModifieBtn {
+      width: 100%;
+      @include Aligned();
+      justify-content: flex-end;
+      gap: 30px;
+      button {
+        width: 70px;
+        padding: 7px;
+        @include Btns();
+      }
+    }
+
+    #TextEdit {
+      padding: 5px;
+      width: 100%;
+      min-height: 130px;
+      height: auto;
+      font-size: 1rem;
+      color: $color5;
+      overflow: hidden;
+    }
+  }
+}
